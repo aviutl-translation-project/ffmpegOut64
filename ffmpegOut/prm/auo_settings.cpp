@@ -829,6 +829,21 @@ void guiEx_settings::load_local() {
     s_local.audio_buffer_size   = std::min((decltype(s_local.audio_buffer_size))GetPrivateProfileIntA(ini_section_main, "audio_buffer",        AUDIO_BUFFER_DEFAULT, conf_fileName), AUDIO_BUFFER_MAX);
 
     GetPrivateProfileTStg(INI_SECTION_ENC,     INI_SECTION_ENC,  _T(""), s_enc.fullpath,         _countof(s_enc.fullpath),         conf_fileName, codepage_cnf);
+#if ENCODER_FFMPEG
+    if (!str_has_char(s_enc.fullpath)) {
+        GetPrivateProfileTStg(ini_section_main, "ffmpeg_path", _T(""), s_enc.fullpath, _countof(s_enc.fullpath), conf_fileName, codepage_cnf);
+    }
+    if (!str_has_char(s_enc.fullpath)) {
+        TCHAR auo_dir[MAX_PATH_LEN] = { 0 };
+        _tcscpy_s(auo_dir, _countof(auo_dir), auo_path);
+        PathRemoveFileSpecFixed(auo_dir);
+        TCHAR cand[MAX_PATH_LEN] = { 0 };
+        PathCombineLong(cand, _countof(cand), auo_dir, _T("ffmpeg.exe"));
+        if (PathFileExists(cand)) {
+            _tcscpy_s(s_enc.fullpath, _countof(s_enc.fullpath), cand);
+        }
+    }
+#endif
     for (int i = 0; i < s_aud_ext_count; i++)
     GetPrivateProfileTStg(INI_SECTION_AUD, s_aud_ext[i].keyName, _T(""), s_aud_ext[i].fullpath, _countof(s_aud_ext[i].fullpath), conf_fileName, codepage_cnf);
     for (int i = 0; i < s_mux_count; i++)
