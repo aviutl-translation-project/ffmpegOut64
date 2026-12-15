@@ -274,6 +274,9 @@ BOOL func_output( OUTPUT_INFO *oip )
 
     const bool conf_not_initialized = memcmp(&conf_out, &g_conf, sizeof(g_conf)) == 0;
     if (conf_not_initialized) {
+        if (!str_has_char(g_sys_dat.exstg->s_local.stg_dir)) {
+            g_sys_dat.exstg->load_encode_stg();
+        }
         PathCombine(default_stg_file, g_sys_dat.exstg->s_local.stg_dir, CONF_LAST_OUT);
         if (!PathFileExists(default_stg_file)
             || guiEx_config::load_guiEx_conf(&g_conf, default_stg_file) != CONF_ERROR_NONE) {
@@ -460,7 +463,8 @@ BOOL run_benchmark(OUTPUT_INFO *oip) {
         g_conf.oth.benchmark_mode = FALSE;
 
         // 出力ファイル名を (拡張子抜き + stgファイル名 + 拡張子) に変更
-        const auto savefile_org_t = (const TCHAR*)savefile_org;
+        const auto savefile_org_w = aviutlchar_to_wstring(savefile_org);
+        const TCHAR* savefile_org_t = savefile_org_w.c_str();
         const TCHAR* ext = PathFindExtension(savefile_org_t);
         if (ext == nullptr) ext = _T("");
 

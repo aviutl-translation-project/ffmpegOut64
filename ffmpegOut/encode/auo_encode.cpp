@@ -416,9 +416,11 @@ static tstring find_auo_check_fileopen(const TCHAR *defaultExeDir, const TCHAR *
 static BOOL check_temp_file_open(const TCHAR *target, const tstring& auo_check_fileopen_path, const bool check_dir, const bool auo_check_fileopen_warning) {
     DWORD err = ERROR_SUCCESS;
 
+#if !defined(_M_X64)
     if (!is_aviutl2() && rgy_is_64bit_os() && (auo_check_fileopen_path.length() == 0 || !PathFileExists(auo_check_fileopen_path.c_str())) && auo_check_fileopen_warning) {
         warning_no_auo_check_fileopen();
     }
+#endif
 
     TCHAR test_filename[MAX_PATH_LEN];
     if (check_dir) {
@@ -428,6 +430,7 @@ static BOOL check_temp_file_open(const TCHAR *target, const tstring& auo_check_f
         _tcscpy_s(test_filename, target);
     }
 
+#if !defined(_M_X64)
     if (!is_aviutl2() && rgy_is_64bit_os() && auo_check_fileopen_path.length() > 0 && PathFileExists(auo_check_fileopen_path.c_str())) {
         //64bit OSでは、32bitアプリに対してはVirtualStoreが働く一方、
         //64bitアプリに対してはVirtualStoreが働かない
@@ -453,7 +456,9 @@ static BOOL check_temp_file_open(const TCHAR *target, const tstring& auo_check_f
         if (err == ERROR_SUCCESS) {
             return TRUE;
         }
-    } else {
+    } else
+#endif
+    {
         auto handle = unique_handle(CreateFile(test_filename, GENERIC_READ | GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL),
             [](HANDLE h) { if (h != INVALID_HANDLE_VALUE) CloseHandle(h); });
         if (handle.get() != INVALID_HANDLE_VALUE) {
