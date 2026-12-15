@@ -84,6 +84,7 @@ typedef struct {
                             //              ※PIXEL_YC形式 は YUY2フィルタモードでは使用出来ません。
                             //    戻り値    : データへのポインタ
                             //              画像データポインタの内容は次に外部関数を使うかメインに処理を戻すまで有効
+    int        reserve[4];
 } OUTPUT_INFO;
 #define    OUTPUT_INFO_FLAG_VIDEO    1
 #define    OUTPUT_INFO_FLAG_AUDIO    2

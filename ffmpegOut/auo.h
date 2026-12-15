@@ -35,15 +35,21 @@
 #include "auo_version.h"
 #include "rgy_tchar.h"
 
+#ifndef AVIUTL_TARGET_VER
 #if _M_X64
 #define AVIUTL_TARGET_VER 2
+#else
+#define AVIUTL_TARGET_VER 1
+#endif
+#endif
+
+#if AVIUTL_TARGET_VER == 2
 typedef wchar_t aviutlchar;
 #include "output2.h"
 #define OUTPUT_INFO_FLAG_VIDEO (OUTPUT_INFO::FLAG_VIDEO)
 #define OUTPUT_INFO_FLAG_AUDIO (OUTPUT_INFO::FLAG_AUDIO)
 #define func_get_video_ex func_get_video
 #else
-#define AVIUTL_TARGET_VER 1
 typedef char aviutlchar;
 #include "output.h"
 #endif

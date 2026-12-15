@@ -34,7 +34,14 @@
 #define AUO_NAME_R            ffmpegOut
 #define AUO_NAME_WITHOUT_EXT "ffmpegOut"
 #define AUO_NAME_WITHOUT_EXT_W L"ffmpegOut"
+#ifndef AVIUTL_TARGET_VER
 #if _M_X64
+#define AVIUTL_TARGET_VER 2
+#else
+#define AVIUTL_TARGET_VER 1
+#endif
+#endif
+#if AVIUTL_TARGET_VER == 2
 #define AUO_NAME             "ffmpegOut.auo2"
 #define AUO_NAME_W          L"ffmpegOut.auo2"
 #else
